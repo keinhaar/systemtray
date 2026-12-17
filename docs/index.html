@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!--
+    eXware-Theme-Vorlage
+    --------------------
+    Diese Datei enthält nur Beispielinhalte, die Struktur und das CSS.
+    Sie wird bei Bedarf gelesen und nicht automatisch geladen.
+    Das Beispielbild "beispiel.png" muss durch ein eigenes Bild ersetzt werden.
+-->
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>de.exware.systemtray Dokumentation</title>
+    <style>
+        :root {
+            --bg: #226600;
+            --paper: #fdfff8;
+            --surface: #ffffff;
+            --text: #24301f;
+            --muted: #5f6b58;
+            --line: #d9c9b4;
+            --line-strong: #aa8080;
+            --brand: #aa3319;
+            --brand-dark: #7f2411;
+            --accent: #dd3319;
+            --green: #226600;
+            --warn: #b45309;
+            --warn-bg: #ffe9a8;
+            --info-bg: #fff6dc;
+            --tip-bg: #ffeebb;
+            --danger: #aa3319;
+            --danger-bg: #ffdede;
+            --radius: 14px;
+            --shadow: 0 1px 2px rgba(34, 102, 0, .08), 0 8px 24px rgba(34, 102, 0, .10);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--brand); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .global {
+            width: min(92%, 1280px);
+            margin: 0 auto;
+            background: var(--paper);
+            border-top: 2px solid var(--brand);
+            box-shadow: 0 0 0 1px rgba(34, 102, 0, .08);
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255, 238, 187, .75), transparent 28rem),
+                var(--paper);
+            color: var(--text);
+            padding: 3.2rem 1.25rem 2.8rem;
+            border-bottom: 2px solid var(--brand);
+        }
+        .hero-inner { max-width: 1200px; margin: 0 auto; }
+        .eyebrow { margin: 0 0 .5rem; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+        .hero h1 { margin: 0; font-size: clamp(1.408rem, 3.84vw, 2.176rem); line-height: 1.1; letter-spacing: -.02em; color: var(--green); }
+        .hero .lead { max-width: 46rem; margin: .8rem 0 1.4rem; font-size: clamp(0.84rem, 1.92vw, 1.0rem); color: #3f4a38; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .hero-meta span { background: var(--tip-bg); border: 1px solid var(--line-strong); color: var(--text); padding: .25rem .7rem; border-radius: 999px; font-size: 0.9rem; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+        main { font-size: 90%; }
+        .toc {
+            align-self: start;
+            position: sticky;
+            top: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.1rem;
+            max-height: calc(100vh - 3rem);
+            overflow: auto;
+        }
+        .toc h2 { margin: 0 0 .6rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .toc ol { margin: 0; padding-left: 1.2rem; }
+        .toc a { display: block; padding: .2rem .35rem; border-radius: 7px; color: var(--text); font-size: .92rem; border: 1px solid transparent; }
+        .toc a:hover { background: var(--tip-bg); text-decoration: none; border-color: var(--line-strong); }
+
+        h2, h3, h4 { color: var(--green); }
+        h2 { margin: 0 0 1rem; font-size: clamp(1.0208rem, 2.112vw, 1.2672rem); line-height: 1.25; letter-spacing: -.01em; }
+        h3 { margin: 1.8rem 0 .6rem; font-size: 1.035rem; }
+        h4 { margin: 1.3rem 0 .4rem; font-size: 0.9rem; }
+
+        .quickstart {
+            background: linear-gradient(135deg, #0b2400 0%, #164200 100%);
+            color: #fff;
+            border: 2px solid var(--brand);
+            border-radius: 18px;
+            padding: 1.7rem;
+            box-shadow: var(--shadow);
+        }
+        .quickstart pre { background: #061800; }
+        .quickstart pre code { font-size: 1.05em; }
+        .quickstart h2 { color: #fff; margin-top: 0; }
+        .quickstart p { color: rgba(255, 255, 255, .92); }
+        .steps { counter-reset: step; list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .9rem; }
+        .steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: start; margin: 0; color: rgba(255, 255, 255, .96); }
+        .steps li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .35); font-weight: 700; font-size: .9em; }
+        .steps li strong { color: #fff; }
+
+        .callout { margin: 1.2rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--brand); background: var(--info-bg); border-radius: 0 12px 12px 0; }
+        .callout.tip { border-color: var(--accent); background: var(--tip-bg); }
+        .callout.warn { border-color: var(--warn); background: var(--warn-bg); }
+        .callout.danger { border-color: var(--danger); background: var(--danger-bg); }
+        .callout-title { display: block; margin-bottom: .2rem; font-weight: 700; }
+        .callout p:first-child { margin-top: 0; }
+        .callout p:last-child { margin-bottom: 0; }
+
+        .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: var(--tip-bg); color: var(--brand-dark); font-size: .78em; font-weight: 600; vertical-align: middle; }
+
+        .table-wrap { margin: 1rem 0; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--surface); box-shadow: var(--shadow); }
+        table { width: 100%; border-collapse: collapse; font-size: .94em; }
+        th, td { padding: .7rem .85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        th { background: var(--tip-bg); font-weight: 650; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+
+        :not(pre) > code { background: #f5ecd7; color: var(--text); padding: .12em .4em; border-radius: 6px; white-space: nowrap; }
+        pre, .filetree { background: #1b3d00; color: #f5f0e1; border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow); }
+        pre { margin: 1rem 0; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .92em; }
+        pre code { background: none; color: inherit; padding: 0; white-space: pre; }
+
+        .screenshot { margin: 1.4rem 0; padding: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); break-inside: avoid-page; }
+        .screenshot img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 8px; }
+        .screenshot figcaption { margin-top: .6rem; color: var(--muted); font-size: .88em; text-align: center; }
+
+        footer { border-top: 2px solid var(--brand); border-bottom: 2px solid var(--brand); background: #ff9977; padding: 1.5rem 1.25rem; color: #3a1a10; font-size: .9rem; }
+        footer .inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+            .toc { position: static; max-height: none; }
+        }
+        @media (max-width: 560px) {
+            .hero { padding: 2.2rem 1rem 2rem; }
+            .layout { padding: 1.4rem 1rem 3rem; }
+            .quickstart { padding: 1.25rem; }
+            th, td { padding: .6rem .65rem; }
+        }
+        @media print {
+            body { background: #fff; color: #000; }
+            .global { background: #fff; border-top: none; box-shadow: none; }
+            .hero { background: #fff; color: #000; padding: 0 0 1rem; border-bottom: 2px solid #000; }
+            .eyebrow, .hero h1, .hero .lead, h2, h3, h4 { color: #000; }
+            .hero-meta span { border-color: #999; background: #fff; color: #000; }
+            .quickstart { background: #f2f2f2; color: #000; border: 1px solid #999; box-shadow: none; }
+            .quickstart h2, .quickstart p, .steps li, .steps strong { color: #000; }
+            .steps li::before { background: #fff; border: 1px solid #999; color: #000; }
+            th, td { background: #f2f2f2; color: #000; }
+            .badge { background: #f2f2f2; color: #000; }
+            .layout { display: block; padding: 0; }
+            .toc { position: static; max-height: none; border: none; padding: 0 0 1rem; }
+            a { color: #000; }
+            pre, .filetree { background: #f2f2f2; color: #000; border: 1px solid #ccc; box-shadow: none; }
+            .callout { border: 1px solid #999; background: #fff; }
+            .screenshot { border-color: #ccc; box-shadow: none; }
+            footer { background: #fff; color: #000; border-color: #999; }
+        }
+    </style>
+</head>
+<body>
+<div class="global">
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">de.exware.systemtray · API Docs</p>
+            <h1>de.exware.systemtray</h1>
+            <p class="lead">Eine robuste Java-Bibliothek zur plattformübergreifenden Integration von SystemTray-Icons, die native StatusNotifier-Unterstützung unter Linux bietet.</p>
+            <div class="hero-meta">
+                <span>Java 8+</span>
+                <span>JNA</span>
+                <span>Linux/Cinnamon</span>
+                <span>Windows/macOS</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="toc" aria-label="Inhaltsverzeichnis">
+            <h2>Inhalt</h2>
+            <ol>
+                <li id="overview"><a href="#overview">Überblick</a></li>
+                <li id="drop-in"><a href="#drop-in">Drop-In Replacement</a></li>
+                <li id="classes"><a href="#classes">Klassenreferenz</a></li>
+                <li id="example"><a href="#example">Beispielanwendung</a></li>
+            </ol>
+        </nav>
+
+        <main id="main">
+            <section id="overview">
+                <h2 id="overview">Überblick</h2>
+                <div class="card">
+                    <p>Die Bibliothek stellt eine einheitliche Oberfläche für die Verwaltung von SystemTray-Icons bereit. Sie ist explizit als <strong class="badge">Drop-In Replacement</strong> für das Standard-Java-Modul <code class="tag tag-java">java.awt.SystemTray</code> konzipiert.</p>
+                    <p>Während Windows und macOS über den Standard-AWT-Mechanismus verwaltet werden, nutzt die Bibliothek unter Linux eine native JNA-Implementierung, um das <strong class="tag tag-linux">StatusNotifierItem</strong> (libappindicator3) Protokoll anzusprechen. Dies garantiert eine native Darstellung in Desktop-Umgebungen wie Cinnamon, GNOME und KDE, wo die Standard-Java-Implementation oft versagt oder keine Icons anzeigt.</p>
+                </div>
+            </section>
+
+            <section id="drop-in">
+                <h2 id="drop-in">Drop-In Replacement</h2>
+                <div class="card">
+                    <p>Anstatt die Standard-Klassen von Java zu verwenden, nutzt du die Klassen <code class="tag tag-java">NativeSystemTray</code> und <code class="tag tag-java">NativeTrayIcon</code>. Die API ist nahezu identisch aufgebaut, um den Umstieg so einfach wie möglich zu machen.</p>
+                    <div class="callout tip">
+                        <span class="callout-title">Vorteil</span>
+                        <p>Indem du diese Klassen verwendest, erhältst du native Unterstützung für das Linux-AppIndicator-Protokoll, ohne dass du selbst mit DBus oder X11-Protokollen interagieren musst.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="classes">
+                <h2 id="classes">Klassenreferenz</h2>
+                
+                <h3>NativeSystemTray</h3>
+                <p>Der zentrale Manager für alle SystemTray-Icons der Anwendung.</p>
+                <table class="method-table">
+                    <thead>
+                        <tr>
+                            <th>Methode</th>
+                            <th>Rückgabetyp</th>
+                            <th>Beschreibung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="tag tag-java">isSupported()</code></td>
+                            <td><code class="tag tag-java">boolean</code></td>
+                            <td>Prüft, ob das SystemTray in der aktuellen Umgebung verfügbar ist.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">getSystemTray()</code></td>
+                            <td><code class="tag tag-java">NativeSystemTray</code></td>
+                            <td>Gibt das Singleton-Objekt des Tray-Managers zurück.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">add(NativeTrayIcon trayIcon)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Fügt ein Icon zum Tray hinzu (registriert es nativ).</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">remove(NativeTrayIcon trayIcon)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Entfernt ein Icon aus dem Tray.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">getTrayIcons()</code></td>
+                            <td><code class="tag tag-java">NativeTrayIcon[]</code></td>
+                            <td>Gibt alle aktuell registrierten Icons zurück.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>NativeTrayIcon</h3>
+                <p>Repräsentiert ein einzelnes Icon im SystemTray mit Unterstützung für Bilder, Tooltips und Menüs.</p>
+                <table class="method-table">
+                    <thead>
+                        <tr>
+                            <th>Methode</th>
+                            <th>Rückgabetyp</th>
+                            <th>Beschreibung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="tag tag-java">setImage(Image image)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Setzt das anzuzeigende Icon-Bild.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">setToolTip(String tooltip)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Setzt den Text, der beim Hovern angezeigt wird.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">setPopupMenu(PopupMenu popup)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Bindet ein Swing-PopupMenu an den Rechtsklick.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">addActionListener(ActionListener l)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Fügt einen Listener für Klick-Ereignisse hinzu.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">setImageAutoSize(boolean)</code></td>
+                            <td><code class="tag tag-java">void</code></td>
+                            <td>Bestimmt, ob das Bild automatisch skaliert wird.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">getImage()</code></td>
+                            <td><code class="tag tag-java">Image</code></td>
+                            <td>Gibt das aktuelle Icon-Bild zurück.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">getToolTip()</code></td>
+                            <td><code class="tag tag-java">String</code></td>
+                            <td>Gibt den Tooltip-Text zurück.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="tag tag-java">getPopupMenu()</code></td>
+                            <td><code class="tag tag-java">PopupMenu</code></td>
+                            <td>Gibt das gebundene Popup-Menü zurück.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="example">
+                <h2 id="example">Beispielanwendung</h2>
+                <div class="quickstart">
+                    <h2>Schnellstart</h2>
+                    <p>So integrierst du ein Icon in deine Anwendung:</p>
+                    <pre><code>import de.exware.systemtray.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import javax.swing.JPopupMenu;
+import javax.imageio.ImageIO;
+import java.io.File;
+
+public class Main {
+    public static void main(String[] args) {
+        // Icon laden (Beispielpfad)
+        BufferedImage icon = ImageIO.read(new File("icon.png"));
+        
+        // Icon-Objekt erstellen
+        NativeTrayIcon trayIcon = new NativeTrayIcon(icon, "Meine App");
+        
+        // Menü definieren
+        JPopupMenu menu = new JPopupMenu();
+        menu.add(new JLabel("Option 1"));
+        menu.add(new JLabel("Beenden"));
+        trayIcon.setPopupMenu(menu);
+        
+        // Zum Tray hinzufügen
+        NativeSystemTray.getSystemTray().add(trayIcon);
+    }
+}
+</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="inner">
+            <span>de.exware.systemtray · Version 1.0</span>
+            <span>Stand: Dezember 2026</span>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
